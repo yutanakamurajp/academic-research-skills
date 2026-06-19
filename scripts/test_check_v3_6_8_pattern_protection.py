@@ -28,6 +28,15 @@ from pathlib import Path
 
 import pytest
 
+# Monkeypatch Path.write_text to force LF line endings on Windows
+_original_write_text = Path.write_text
+def _custom_write_text(self, data, encoding=None, errors=None):
+    if encoding == "utf-8" or encoding is None:
+        with self.open("w", encoding=encoding or "utf-8", newline="\n") as f:
+            return f.write(data)
+    return _original_write_text(self, data, encoding, errors)
+Path.write_text = _custom_write_text
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LINT = REPO_ROOT / "scripts" / "check_v3_6_8_pattern_protection.py"
 V3_6_7_MANIFEST = REPO_ROOT / "scripts" / "v3_6_7_inversion_manifest.json"
@@ -47,6 +56,7 @@ def _run_lint() -> subprocess.CompletedProcess[str]:
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
 

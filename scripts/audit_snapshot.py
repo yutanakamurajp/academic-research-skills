@@ -263,7 +263,7 @@ def render_prompt(
     # appear. Section 0 contains a `<N_total>` etc. placeholder set that codex
     # is expected to fill from bundle inventory at audit time, so it rides
     # verbatim alongside Sections 3 / 6 / 7 (codex round-1 PR #78 P1 closure).
-    template_str = audit_template.decode("utf-8", errors="replace")
+    template_str = audit_template.decode("utf-8", errors="replace").replace("\r\n", "\n")
     section_0 = _extract_template_sections(template_str, [0])
     section_3_to_7 = _extract_template_sections(template_str, [3, 6, 7])
 

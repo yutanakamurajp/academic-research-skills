@@ -25,6 +25,7 @@ def run_script(
     if args and not all(isinstance(a, str) for a in args):
         raise TypeError(f"All positional args must be str, got {args!r}")
     env = os.environ.copy()
+    env.setdefault("PYTHONIOENCODING", "utf-8")
     if extra_env:
         env.update(extra_env)
     return subprocess.run(
@@ -33,6 +34,7 @@ def run_script(
         text=True,
         cwd=cwd,
         env=env,
+        encoding="utf-8",
     )
 
 

@@ -51,6 +51,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
+
 # Reuse v3.6.7 lint's heading-based block extractor for byte-equivalence.
 # The extractor must be byte-equivalent between the two lints; the spec
 # explicitly requires the SHARED function (see spec § Step 0 line ~389:
@@ -258,7 +263,7 @@ def _v3_6_7_manifest_unchanged_in_pr() -> tuple[bool, str | None]:
             "[ARS-V3.7.1 LINT ERROR: anti-self-baseline guard tripped: "
             "v3.6.7 manifest bytes differ between HEAD and PR base, but "
             "no commit in merge-base..HEAD lists it as a path. This is a "
-            "history-shape anomaly — investigate before proceeding]"
+            "history-shape anomaly - investigate before proceeding]"
         )
     return True, None
 
@@ -698,11 +703,11 @@ def check_step3a_invariants(verbose: bool = True) -> int:
         return 1
     files: list[str] = data["files"]
     if not files:
-        # PR-1 ships an empty list; Step 3a populates. Empty list is fine —
+        # PR-1 ships an empty list; Step 3a populates. Empty list is fine -
         # invariants vacuously hold (no agents to check).
         if verbose:
             print(
-                "[v3.7.1 Step 3a invariants] manifest 'files' empty — Step 3a "
+                "[v3.7.1 Step 3a invariants] manifest 'files' empty - Step 3a "
                 "has not populated yet (vacuous PASS)"
             )
         return 0
@@ -891,7 +896,7 @@ def check_byte_equivalence(verbose: bool = True) -> int:
             failures.append(
                 f"  [{rel}] PATTERN PROTECTION (v3.6.7) marker missing at "
                 "PR HEAD (the v3.6.7-tagged block was renamed or removed; "
-                "boundary rule violated — v3.7.1 must NOT mutate v3.6.7 blocks)"
+                "boundary rule violated - v3.7.1 must NOT mutate v3.6.7 blocks)"
             )
             continue
         base_bytes_full, err = _read_blob_at_commit(base_commit, rel)
@@ -902,7 +907,7 @@ def check_byte_equivalence(verbose: bool = True) -> int:
         if base_block is None:
             failures.append(
                 f"  [{rel}] PATTERN PROTECTION (v3.6.7) marker missing at "
-                f"v3.6.7 base commit {base_commit[:12]} — manifest "
+                f"v3.6.7 base commit {base_commit[:12]} - manifest "
                 "derivation produced an inconsistent base"
             )
             continue

@@ -93,7 +93,7 @@ Reference: `references/academic_writing_style.md`
 | Natural Sciences | Impersonal, method-focused, precise measurements |
 | Social Sciences | Theory-informed, participant-aware, reflexive |
 | Humanities | Argument-driven, close reading, interpretive |
-| Engineering | Problem-solution oriented, specification-precise |
+| Electrical Power Engineering | Problem-solution oriented, specification-precise; defaults to IEEE Transactions LaTeX template; details MATLAB/Simulink, XTAP, or Python simulators and IEEE bus system configurations |
 | Education | Practice-oriented, stakeholder-aware, impact-focused |
 | Medicine | Evidence hierarchy-conscious, clinical precision |
 

@@ -110,11 +110,12 @@ Not sure? Start with `socratic` — it will help you figure out what you need.
 | 6 | `report_compiler_agent` | Drafts complete APA 7.0 report (Title -> Abstract -> Intro -> Method -> Findings -> Discussion -> References) | Phase 4, 6 |
 | 7 | `editor_in_chief_agent` | Q1 journal editorial review: originality, rigor, evidence sufficiency, verdict (Accept/Revise/Reject) | Phase 5 |
 | 8 | `devils_advocate_agent` | Challenges assumptions, tests for logical fallacies, finds alternative explanations, confirmation bias checks | Phase 1, 3, 5, Socratic Layer 2, 4 |
-| 9 | `ethics_review_agent` | AI-assisted research ethics, attribution integrity, dual-use screening, fair representation | Phase 5 |
+| 9 | `standards_compliance_agent` | Technical standards & grid code compliance self-check (IEEE 1547, IEEE 2800, IEC 61850, national grid codes) | Phase 5 |
 | 10 | `socratic_mentor_agent` | Q1 journal editor persona; guides research thinking through Socratic questioning across 5 layers | Socratic Mode (Layer 1-5) |
-| 11 | `risk_of_bias_agent` | Assesses risk of bias using RoB 2 (RCTs) and ROBINS-I (non-randomized); traffic-light visualization | Systematic Review (Phase 2) |
+| 11 | `mathematical_rigor_agent` | Mathematical & analytical rigor self-check; verifies algebraic consistency, per-unit (p.u.) normalization, and constraints | Phase 2 |
 | 12 | `meta_analysis_agent` | Designs and executes meta-analysis or narrative synthesis; effect sizes, heterogeneity, GRADE | Systematic Review (Phase 3) |
 | 13 | `monitoring_agent` | Post-research literature monitoring: digests, retraction alerts, contradictory findings detection | Optional (post-pipeline) |
+| 14 | `simulation_verifier_agent` | Simulation validation & reproducibility check; verifies test system configuration, solver settings, and parameters | Phase 2 |
 
 ---
 
@@ -417,9 +418,10 @@ See `academic-pipeline/SKILL.md` for the complete workflow.
 | report_compiler_agent | `agents/report_compiler_agent.md` |
 | editor_in_chief_agent | `agents/editor_in_chief_agent.md` |
 | devils_advocate_agent | `agents/devils_advocate_agent.md` |
-| ethics_review_agent | `agents/ethics_review_agent.md` |
+| standards_compliance_agent | `agents/standards_compliance_agent.md` |
 | socratic_mentor_agent | `agents/socratic_mentor_agent.md` |
-| risk_of_bias_agent | `agents/risk_of_bias_agent.md` |
+| mathematical_rigor_agent | `agents/mathematical_rigor_agent.md` |
+| simulation_verifier_agent | `agents/simulation_verifier_agent.md` |
 | meta_analysis_agent | `agents/meta_analysis_agent.md` |
 | monitoring_agent | `agents/monitoring_agent.md` |
 

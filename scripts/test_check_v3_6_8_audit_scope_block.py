@@ -59,11 +59,15 @@ REQUIRED_FIELDS = [
 
 def _run_lint() -> subprocess.CompletedProcess[str]:
     """Run the v3.7.1 audit-scope lint as a subprocess (so sys.exit propagates)."""
+    import os
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
     return subprocess.run(
         [sys.executable, str(LINT)],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        env=env,
         check=False,
     )
 

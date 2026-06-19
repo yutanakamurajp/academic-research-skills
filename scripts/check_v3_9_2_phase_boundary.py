@@ -41,10 +41,10 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# Bucket A — 23 single-phase agents that MUST have Phase Boundary block.
+# Bucket A — 24 single-phase agents that MUST have Phase Boundary block.
 # Source: docs/design/2026-05-18-ars-v3.9.2-agent-phase-classification.md
 BUCKET_A_AGENTS = [
-    # deep-research/agents/ (10)
+    # deep-research/agents/ (11)
     "deep-research/agents/research_question_agent.md",
     "deep-research/agents/research_architect_agent.md",
     "deep-research/agents/bibliography_agent.md",
@@ -52,8 +52,9 @@ BUCKET_A_AGENTS = [
     "deep-research/agents/synthesis_agent.md",
     "deep-research/agents/timeline_extraction_agent.md",  # v3.9.4 Phase 2 sibling
     "deep-research/agents/editor_in_chief_agent.md",
-    "deep-research/agents/ethics_review_agent.md",
-    "deep-research/agents/risk_of_bias_agent.md",
+    "deep-research/agents/standards_compliance_agent.md",
+    "deep-research/agents/mathematical_rigor_agent.md",
+    "deep-research/agents/simulation_verifier_agent.md",
     "deep-research/agents/meta_analysis_agent.md",
     # academic-paper/agents/ (7)
     "academic-paper/agents/literature_strategist_agent.md",
@@ -193,10 +194,10 @@ def main() -> int:
         errors.extend(check_bucket_bcd(REPO_ROOT / rel_path))
 
     # Coverage sanity
-    if len(BUCKET_A_AGENTS) != 23:
+    if len(BUCKET_A_AGENTS) != 24:
         errors.append(
             f"BUCKET_A_AGENTS has {len(BUCKET_A_AGENTS)} entries but "
-            f"classification doc requires 23 (v3.9.4 added timeline_extraction_agent)"
+            f"classification doc requires 24 (timeline_extraction_agent + power systems agents)"
         )
     if len(BUCKET_BCD_AGENTS) != 16:
         errors.append(

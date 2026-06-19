@@ -34,6 +34,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+import pytest
+
+pytestmark = pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="test_run_guard_launcher.py is a POSIX-host simulation that relies on bash (.sh) scripts, which cannot be run directly on Windows"
+)
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAUNCHER = os.path.join(REPO_ROOT, "hooks", "run_guard.sh")

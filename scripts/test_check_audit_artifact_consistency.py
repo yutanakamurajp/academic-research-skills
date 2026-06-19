@@ -1551,13 +1551,15 @@ class TestCLI:
             "\n".join(json.dumps(e) for e in truncated_events) + "\n")
         # Run via subprocess so we exercise the actual import path the gate
         # uses (importlib loads parse_audit_verdict by file path).
+        import os
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
         result = subprocess.run(
             [sys.executable, str(REPO / "scripts/check_audit_artifact_consistency.py"),
              "--mode", "persisted",
              "--output-dir", str(tmp_path),
              "--run-id", run_id,
              "--repo-root", str(tmp_path)],
-            capture_output=True, text=True,
+            capture_output=True, text=True, encoding="utf-8", env=env,
         )
         assert result.returncode == 1, result.stdout + result.stderr
         assert "L2-3/L2-4" in result.stdout or "stream-shape" in result.stdout, result.stdout
@@ -1936,6 +1938,7 @@ class TestCLI:
             f"direct invocation. Run `chmod +x` and `git update-index --chmod=+x`."
         )
 
+    @pytest.mark.skipif(sys.platform == "win32", reason="Windows does not support direct execution of .py files")
     def test_script_runs_via_direct_exec(self):
         # End-to-end smoke: invoke the script directly (no `python` prefix)
         # and confirm it produces the documented harness exit code. Belt
@@ -2080,13 +2083,15 @@ class TestFixtureSmoke:
 
     def test_positive_persisted_minor(self):
         bundle = FIXTURE_ROOT / "positive/persisted_minor"
+        import os
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
         result = subprocess.run(
             [sys.executable, str(REPO / "scripts/check_audit_artifact_consistency.py"),
              "--mode", "persisted",
              "--output-dir", str(bundle),
              "--run-id", "2026-04-30T15-22-04Z-d8f3",
              "--repo-root", str(bundle)],
-            capture_output=True, text=True,
+            capture_output=True, text=True, encoding="utf-8", env=env,
         )
         assert result.returncode == 0, (
             f"positive fixture persisted_minor returned {result.returncode}\n"
@@ -2095,13 +2100,15 @@ class TestFixtureSmoke:
 
     def test_positive_proposal_pass(self):
         bundle = FIXTURE_ROOT / "positive/proposal_pass"
+        import os
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
         result = subprocess.run(
             [sys.executable, str(REPO / "scripts/check_audit_artifact_consistency.py"),
              "--mode", "proposal",
              "--output-dir", str(bundle),
              "--run-id", "2026-04-30T15-22-04Z-d8f3",
              "--repo-root", str(bundle)],
-            capture_output=True, text=True,
+            capture_output=True, text=True, encoding="utf-8", env=env,
         )
         assert result.returncode == 0, (
             f"positive fixture proposal_pass returned {result.returncode}\n"
@@ -2110,24 +2117,28 @@ class TestFixtureSmoke:
 
     def test_negative_a1_pass_with_p1(self):
         bundle = FIXTURE_ROOT / "negative/a1_pass_with_p1"
+        import os
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
         result = subprocess.run(
             [sys.executable, str(REPO / "scripts/check_audit_artifact_consistency.py"),
              "--mode", "proposal",
              "--output-dir", str(bundle),
              "--run-id", "2026-04-30T15-22-04Z-d8f3",
              "--repo-root", str(bundle)],
-            capture_output=True, text=True,
+            capture_output=True, text=True, encoding="utf-8", env=env,
         )
         assert result.returncode == 1, result.stdout
         assert "A1" in result.stdout, result.stdout
 
     def test_negative_a7_orphan_completion(self):
         jsonl = FIXTURE_ROOT / "negative/a7_orphan_completion/2026-04-30T15-22-04Z-d8f3.jsonl"
+        import os
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
         result = subprocess.run(
             [sys.executable, str(REPO / "scripts/check_audit_artifact_consistency.py"),
              "--mode", "jsonl-stream",
              "--jsonl", str(jsonl)],
-            capture_output=True, text=True,
+            capture_output=True, text=True, encoding="utf-8", env=env,
         )
         assert result.returncode == 1, result.stdout
         assert "A7" in result.stdout, result.stdout

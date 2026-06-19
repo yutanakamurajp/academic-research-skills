@@ -47,7 +47,7 @@ MANIFEST_PATH = REPO_ROOT / "scripts" / "ars_phase_scope_manifest.json"
 # check_v3_9_2_phase_boundary.py's BUCKET_A_AGENTS — kept in lockstep by I1 (count) +
 # the symmetry of the two lints. If v3.9.x adds/removes a Bucket A agent, BOTH lists move.
 BUCKET_A_AGENT_FILES = [
-    # deep-research/agents/ (10)
+    # deep-research/agents/ (11)
     "deep-research/agents/research_question_agent.md",
     "deep-research/agents/research_architect_agent.md",
     "deep-research/agents/bibliography_agent.md",
@@ -55,8 +55,9 @@ BUCKET_A_AGENT_FILES = [
     "deep-research/agents/synthesis_agent.md",
     "deep-research/agents/timeline_extraction_agent.md",
     "deep-research/agents/editor_in_chief_agent.md",
-    "deep-research/agents/ethics_review_agent.md",
-    "deep-research/agents/risk_of_bias_agent.md",
+    "deep-research/agents/standards_compliance_agent.md",
+    "deep-research/agents/mathematical_rigor_agent.md",
+    "deep-research/agents/simulation_verifier_agent.md",
     "deep-research/agents/meta_analysis_agent.md",
     # academic-paper/agents/ (7)
     "academic-paper/agents/literature_strategist_agent.md",
@@ -138,10 +139,10 @@ def run_checks() -> list[str]:
     errors: list[str] = []
 
     # I1 — roster size
-    if len(BUCKET_A_AGENT_FILES) != 23:
+    if len(BUCKET_A_AGENT_FILES) != 24:
         errors.append(
-            f"I1: BUCKET_A_AGENT_FILES has {len(BUCKET_A_AGENT_FILES)} entries, expected 23 "
-            "(classification doc: A=23). Update in lockstep with check_v3_9_2_phase_boundary.py."
+            f"I1: BUCKET_A_AGENT_FILES has {len(BUCKET_A_AGENT_FILES)} entries, expected 24 "
+            "(classification doc: A=24). Update in lockstep with check_v3_9_2_phase_boundary.py."
         )
     if len(BUCKET_BCD_AGENT_FILES) != 16:
         errors.append(
@@ -270,12 +271,12 @@ def run_checks() -> list[str]:
 def main() -> int:
     errors = run_checks()
     if errors:
-        print("FAIL — ARS #134 write-scope three-way name cross-check:")
+        print("FAIL - ARS #134 write-scope three-way name cross-check:")
         for e in errors:
             print(f"  - {e}")
         return 1
     print(
-        f"PASS — {len(BUCKET_A_AGENT_FILES)} Bucket A agents: classification roster == "
+        f"PASS - {len(BUCKET_A_AGENT_FILES)} Bucket A agents: classification roster == "
         f"manifest keys == on-disk frontmatter names; {len(BUCKET_BCD_AGENT_FILES)} B/C/D "
         "exempt and absent from manifest."
     )

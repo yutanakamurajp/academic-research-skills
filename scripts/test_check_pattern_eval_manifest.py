@@ -165,11 +165,18 @@ def _run_script(fixture_root: Path) -> subprocess.CompletedProcess:
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists() or target.is_symlink():
         target.unlink() if target.is_symlink() else shutil.rmtree(target)
-    target.symlink_to(fixture_root, target_is_directory=True)
+    if sys.platform == "win32":
+        shutil.copytree(fixture_root, target)
+    else:
+        target.symlink_to(fixture_root, target_is_directory=True)
+    import os
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
     return subprocess.run(
         [sys.executable, str(repo_clone / "scripts" / SCRIPT.name)],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        env=env,
     )
 
 
